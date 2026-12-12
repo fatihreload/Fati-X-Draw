@@ -15,3 +15,5 @@ dependencyResolutionManagement {
 }
 rootProject.name = "FatiXDraw"
 include(":app")
+include(":brush-engine")
+include(":drawing-engine")
