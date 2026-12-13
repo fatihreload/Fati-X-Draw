@@ -10,8 +10,8 @@ android {
         applicationId = "com.fatix.draw"
         minSdk = 26
         targetSdk = 34
-        versionCode = 4
-        versionName = "0.4.0"
+        versionCode = 5
+        versionName = "0.5.0"
     }
     val ksPath = System.getenv("KEYSTORE_PATH")
     signingConfigs {
@@ -45,4 +45,5 @@ dependencies {
     implementation(project(":layer-engine"))
     implementation(project(":color-studio"))
     implementation(project(":animation-studio"))
+    implementation(project(":three-d-engine"))
 }

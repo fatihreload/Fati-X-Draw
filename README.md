@@ -19,3 +19,7 @@ Unit test: `gradle testDebugUnitTest`.
 ## Stage 4 — Animation studio
 Modul baru: `animation-studio` (frame, timeline, onion skin, undo), `export-engine` (encoder GIF + MP4).
 Lapisan di bawah layer animasi = background, di atasnya = foreground. Frame lama dikompres ke PNG di latar belakang.
+
+## Stage 5 — 3D studio
+Modul `three-d-engine`: viewport Filament (material PBR custom `lit_tex.filamat` yang dikompilasi dengan `matc` v1.51.0 — versi runtime Filament di Gradle harus sama), primitif, transformasi, cahaya, kamera orbit, 3D painting lewat UV, import/export GLB & OBJ, render PNG.
+Jika memperbarui versi Filament, kompilasi ulang material: `matc -p mobile -a opengl -o lit_tex.filamat lit_tex.mat`.

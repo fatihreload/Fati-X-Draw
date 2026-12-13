@@ -70,7 +70,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import kotlin.math.sqrt
 
-private suspend fun decodeBitmap(context: android.content.Context, uri: Uri, maxDim: Int): Bitmap? =
+internal suspend fun decodeBitmap(context: android.content.Context, uri: Uri, maxDim: Int): Bitmap? =
     withContext(Dispatchers.IO) {
         runCatching {
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -84,6 +84,17 @@ private suspend fun decodeBitmap(context: android.content.Context, uri: Uri, max
 
 @Composable
 fun DrawScreen() {
+    var mode3d by remember { mutableStateOf(false) }
+    val studioModel = remember { com.fatix.threed.studio.StudioModel() }
+    androidx.activity.compose.BackHandler(enabled = mode3d) { mode3d = false }
+    Box(Modifier.fillMaxSize()) {
+        Draw2D(onOpen3D = { mode3d = true })
+        if (mode3d) Studio3DScreen(studioModel, onExit = { mode3d = false })
+    }
+}
+
+@Composable
+fun Draw2D(onOpen3D: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val dark = isSystemInDarkTheme()
@@ -227,6 +238,7 @@ fun DrawScreen() {
             ToolButton("Export") { exporter.launch("fatix-draw.png") }
             ToolButton("Brushes", selected = brushOpen) { brushOpen = !brushOpen; if (brushOpen) { animOpen = false; if (!wide) layersOpen = false } }
             ToolButton("Layers", selected = layersOpen) { layersOpen = !layersOpen; if (layersOpen && !wide) { brushOpen = false; animOpen = false } }
+            ToolButton("3D") { onOpen3D() }
             ToolButton("Animate", selected = animOpen) { animOpen = !animOpen; if (animOpen) { brushOpen = false; if (!wide) layersOpen = false } }
             ToolButton("Colors") { studioOpen = true }
         }
