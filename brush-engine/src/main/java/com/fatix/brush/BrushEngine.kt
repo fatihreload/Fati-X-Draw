@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
+import android.graphics.PorterDuffXfermode
 import android.graphics.Rect
 import android.graphics.RectF
 import kotlin.math.ceil
@@ -20,6 +21,8 @@ class BrushEngine {
     var symmetry: SymmetryMode = SymmetryMode.NONE
     var isActive = false
         private set
+    var eraseMode = false
+    private val frame = RectF()
 
     private val tips = HashMap<Long, Bitmap>()
     private val paint = Paint(Paint.FILTER_BITMAP_FLAG)
@@ -44,6 +47,8 @@ class BrushEngine {
         paint.colorFilter = PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN)
         tip = tipFor(settings)
         dirty.setEmpty()
+        frame.setEmpty()
+        paint.xfermode = if (eraseMode) PorterDuffXfermode(PorterDuff.Mode.DST_OUT) else null
         rawX = x; rawY = y; rawP = p
         sx = x; sy = y; sp = p
         lastX = x; lastY = y; lastP = p
@@ -78,6 +83,19 @@ class BrushEngine {
             ceil(dirty.right).toInt().coerceAtMost(cw),
             ceil(dirty.bottom).toInt().coerceAtMost(ch)
         )
+        return if (r.isEmpty) null else r
+    }
+
+    /** Region touched since the last call (for incremental re-rendering). */
+    fun takeFrameDirty(): Rect? {
+        if (frame.isEmpty) return null
+        val r = Rect(
+            floor(frame.left).toInt().coerceAtLeast(0),
+            floor(frame.top).toInt().coerceAtLeast(0),
+            ceil(frame.right).toInt().coerceAtMost(cw),
+            ceil(frame.bottom).toInt().coerceAtMost(ch)
+        )
+        frame.setEmpty()
         return if (r.isEmpty) null else r
     }
 
@@ -139,6 +157,7 @@ class BrushEngine {
         c.restore()
         val r = half * 1.42f + 1f
         dirty.union(px - r, py - r, px + r, py + r)
+        frame.union(px - r, py - r, px + r, py + r)
     }
 
     private fun tipFor(s: BrushSettings): Bitmap {

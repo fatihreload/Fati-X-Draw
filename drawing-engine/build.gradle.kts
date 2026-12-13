@@ -10,5 +10,7 @@ android {
     kotlinOptions { jvmTarget = "17" }
 }
 dependencies {
-    api(project(":brush-engine"))
+    api(project(":layer-engine"))
+    api(project(":animation-studio"))
+    implementation(project(":export-engine"))
 }

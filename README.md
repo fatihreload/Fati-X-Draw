@@ -11,3 +11,11 @@ Lalu push tag: `git tag v0.1.0 && git push origin v0.1.0`.
 ## Stage 2 — Drawing canvas & brush engine
 Modul: `brush-engine` (stamp brush, 6 kuas + eraser, simetri), `drawing-engine` (CanvasSurface, DrawingView, undo/redo berbasis patch).
 Gestur: 1 jari/stylus = menggambar, 2 jari = geser / zoom / putar kanvas. Unit test: `gradle testDebugUnitTest`.
+
+## Stage 3 — Layers, Color Studio, editing tools
+Modul baru: `layer-engine` (layer, grup, blend, mask, clipping, compositor, undo), `color-studio` (HEX/RGB/HSV, harmoni, palet), `drawing-engine` (seleksi, transform, gradient, eyedropper).
+Unit test: `gradle testDebugUnitTest`.
+
+## Stage 4 — Animation studio
+Modul baru: `animation-studio` (frame, timeline, onion skin, undo), `export-engine` (encoder GIF + MP4).
+Lapisan di bawah layer animasi = background, di atasnya = foreground. Frame lama dikompres ke PNG di latar belakang.

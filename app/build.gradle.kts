@@ -10,8 +10,8 @@ android {
         applicationId = "com.fatix.draw"
         minSdk = 26
         targetSdk = 34
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 4
+        versionName = "0.4.0"
     }
     val ksPath = System.getenv("KEYSTORE_PATH")
     signingConfigs {
@@ -42,4 +42,7 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     implementation(project(":drawing-engine"))
     implementation(project(":brush-engine"))
+    implementation(project(":layer-engine"))
+    implementation(project(":color-studio"))
+    implementation(project(":animation-studio"))
 }
